@@ -2,6 +2,10 @@
 -- https://neovim.io/doc/user/lua/#_ui2
 -- WARNING: This is an experimental feature intended to replace the builtin message + cmdline presentation layer. But it works quite well as I expected.
 
+-- Behavior formerly configured via ui2 opts (cmd.height, msg.msg.timeout) now
+-- lives in 'messagesopt'.
+vim.opt.messagesopt:append({ 'maxheight:50', 'timeout:4000' })
+
 require('vim._core.ui2').enable({
 
     enable = true, -- Whether to enable or disable the UI.
@@ -11,17 +15,11 @@ require('vim._core.ui2').enable({
         ---Table keys are are matched as a Lua pattern to the message ID. 'default'
         ---mapping applies to any omitted kind: { default = 'cmd', progress = 'msg' }.
         targets = 'cmd',
-        cmd = { -- Options related to messages in the cmdline window.
-            -- Maximum height (rows if >=1, or % of 'lines' if <1) of messages expanded
-            -- beyond 'cmdheight'; 0.999 for full height.
-            height = 0.5,
-        },
         dialog = {          -- Options related to dialog window.
             height = 0.5,   -- Maximum height.
         },
         msg = {             -- Options related to msg window.
             height = 0.5,   -- Maximum height.
-            timeout = 4000, -- Time a message is visible in the message window.
         },
         pager = {           -- Options related to message window.
             height = 0.999, -- Maximum height.
